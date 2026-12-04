@@ -37,8 +37,7 @@
   <details class="condition-group"><summary>이사·공간·우선순위 <span>선택 입력</span></summary><div class="field"><label for="move-month">이사 예정월</label><input id="move-month" type="month"></div><div class="form-pair"><div class="field"><label for="bedrooms">필요한 침실 수</label><input id="bedrooms" type="number" min="1" max="10" placeholder="미정"></div><div class="field"><label for="min-area">최소 전용 ㎡</label><input id="min-area" type="number" min="1" max="500" placeholder="미정"></div></div><div class="field"><label for="study-space">공부·재택·생활 공간</label><input id="study-space" type="text" maxlength="300" placeholder="예: 별도 공부방 또는 재택 공간"></div><div class="field"><label for="keep-area">유지할 학교·학원·생활권</label><textarea id="keep-area" rows="3" maxlength="500" placeholder="원하는 지역 또는 조건만 입력"></textarea></div><div class="field"><label>중요도 순서 <span>위로·아래로 이동</span></label><ol id="priorities" class="priority-list"></ol><small>사용자 순서를 상담에 전달합니다. 종합점수를 만들지 않습니다.</small></div><small>침실·입주 가능일·생활권 연결 여부는 확보 자료로 확정할 수 없어 확인 목록에 표시합니다.</small></details>
   <label class="check"><input type="checkbox" id="within" checked><span>가격 조건 내 후보만 보기</span></label>
   <div class="filter-note"><span data-icon="info"></span><p>과거 실거래의 중앙값과 예산을 비교합니다. 현재 매물, 대출 승인, 실제 입주 가능 여부는 별도 확인이 필요합니다.</p></div>
-  <button class="primary full" id="consult-main"><span data-icon="sparkles"></span> GPT 가족 상담 준비</button>
-  <div class="privacy-note">입력한 가족 조건은 이 화면에서만 계산합니다.</div>
+    <div class="privacy-note">입력한 가족 조건은 이 화면에서만 계산합니다.</div>
 </aside>
 <div class="content">
   <section id="family-context" class="family-context" aria-live="polite"></section>
@@ -57,7 +56,7 @@
     <div id="candidate-list" class="candidate-grid"></div><div class="list-actions"><button class="outline" id="show-more">후보 더 보기</button><button class="textbtn" id="export-csv"><span data-icon="download"></span> 전체 375곳 CSV 저장</button><button class="textbtn" id="export-monthly"><span data-icon="download"></span> 24개월 CSV 저장</button></div>
   </section>
   <section class="detail-card card" id="detail"></section>
-  <section class="compare-section card" id="compare"><div class="section-head"><div><span class="overline">03 / FAMILY DECISION</span><h2>우리 집 후보, 나란히 비교</h2><p>카드의 비교 버튼으로 최대 3곳을 담아주세요.</p></div><button class="primary small" id="consult-compare"><span data-icon="sparkles"></span> GPT 상담 프롬프트</button></div><div id="comparison"></div></section>
+  <section class="compare-section card" id="compare"><div class="section-head"><div><span class="overline">03 / FAMILY DECISION</span><h2>우리 집 후보, 나란히 비교</h2><p>카드의 비교 버튼으로 최대 3곳을 담아주세요.</p></div></div><div id="comparison"></div></section>
   <section class="family-guide"><div><span class="overline">BEFORE YOUR NEXT MOVE</span><h2 id="guide-title">우리 가족의 하루에<br>맞는 집인가요?</h2><p>가격 비교 다음에는 가족의 하루를 비교해 보세요.</p></div><div class="guide-checks" id="guide-checks"><article><span>01</span><div><b>학교 배정과 전학 일정</b><p>근처 학교가 배정 학교인 것은 아닙니다. 실제 학년·배정 기준·다자녀 적용 여부를 교육지원청에 확인하세요.</p></div></article><article><span>02</span><div><b>가족에게 필요한 공간</b><p>59·84·114㎡ 구간의 가격 외에 침실 수, 공부 공간, 수납, 욕실, 관리비를 평면도와 현장에서 함께 확인하세요.</p></div></article><article><span>03</span><div><b>저녁 귀가 동선</b><p>학원 종료 후 귀가 경로와 출퇴근 혼잡도를 실제 이용 시간에 확인하세요.</p></div></article></div></section>
   <section class="sources card" id="sources"><div class="section-head"><div><span class="overline">DATA, WITH CONTEXT</span><h2>숫자를 믿기 전에, 기준부터</h2><p>출처·집계기간·누락을 함께 공개합니다.</p></div><button class="outline small" data-action="methods">집계 방법 전체 보기</button></div><div id="source-grid" class="source-grid"></div><p class="source-disclaimer">이 화면은 개별 단지의 거래사례를 요약한 탐색 도구입니다. 공식 가격지수·거래량 통계나 투자 추천을 제공하지 않습니다. 원자료는 지연 신고·정정·해제로 변경될 수 있습니다.</p></section>
 </div></div>
