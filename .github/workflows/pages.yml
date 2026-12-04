@@ -29,8 +29,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      # 데이터 검증 + data.js 폴백 재생성 + data.json 정규화
-      - run: node scripts/build-data.mjs
+      # 일별 배치: 모든 데이터 재빌드 + 메타 재계산 + 스탬프 + data.js 재생성 + 검증
+      - run: node scripts/daily-update.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website

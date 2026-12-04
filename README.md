@@ -51,9 +51,12 @@
 - `prices.*.*.changes.{12,24}` : 기간 변화율. `endPeriod`는 `meta.pricePeriod` 폴백.
 
 스크립트:
+- `node scripts/daily-update.mjs [--keep-asof] [--source=X]` — **일별 배치**: 모든 데이터 재빌드 + 계산 가능 메타 재계산(`apartmentCount`, `observationCounts`, `priceCoverage`, `rentalBudgetGuardCount`, `districtCount`, `revision.date` …) + 스탬프(`asOf`, `lastUpdated`, `batchDate`, `updateCadence=daily`, `dataSnapshotDate` 보존) + `data.js` 재생성 + 검증. GitHub Actions가 `schedule`(매일 KST 03:00)/push/수동으로 실행.
 - `node scripts/build-data.mjs` — 검증 + `data.json` 정규화 + `data.js` 폴백 재생성
-- `node scripts/update-data.mjs [--file=X] [--date=YYYY-MM-DD] [--keep-date]` — 일별 갱신 + 빌드
+- `node scripts/update-data.mjs [--file=X] [--date=YYYY-MM-DD] [--keep-date]` — 수동 갱신 + 빌드
 - 검증 규칙: `scripts/validate-data.mjs`
+
+> ⚠️ **데이터 신선도(정직한 고지):** 일별 배치는 매일 모든 것을 다시 빌드·재계산·재스탬프하지만, **실제 거래 값(`apartments[].prices.*.{current,series,changes,...}`)은 "더 새로운 원자료"가 제공되지 않으면 변하지 않습니다.** 저장소에는 실시간 서울시 API 키나 원본 실거래 CSV가 없고, 원본 파이프라인(`verification/source_scripts/*`)도 로컬 스냅샷을 읽습니다. 진짜 최신 거래로 갱신하려면 최신 원자료를 `website/data.json`으로 제공하거나 원본 집계 파이프라인을 최신 CSV로 다시 실행하세요. 실제 스냅샷 기준일은 `meta.dataSnapshotDate`(현재 `2026-10-29`), `meta.asOf`=조회/배치일, `meta.lastUpdated`=최종 재빌드 시각으로 분리했습니다.
 
 ## 로컬 미리보기
 `file://`로 직접 열어도 동작하지만(=`data.js` 폴백), `data.json` 최신 반영을 위해 **로컬 서버**를 권장합니다.
