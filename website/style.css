@@ -71,3 +71,21 @@ input[type=range]{height:20px;margin-top:8px;cursor:pointer}.range-label{margin-
 #size button{min-height:52px;font-size:12px}
 #size small{font-size:10px}
 #area-explanation{font-size:11px;line-height:1.65}
+
+/* 단지 상세 대략 위치 지도 */
+.detail-location{border-top:1px solid var(--line);padding:18px 24px 14px;min-width:0}
+.location-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.location-head h3{font-size:16px;letter-spacing:-.04em}
+.location-coord{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.location-map{margin-top:10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#edf1e8}
+.location-map iframe{display:block;width:100%;height:250px;border:0}
+.location-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin-top:9px}
+.location-note{font-size:11px;line-height:1.8;color:var(--muted);max-width:680px}
+.location-links{display:flex;gap:14px;flex-wrap:wrap}
+.location-links a{font-size:11px;font-weight:600;color:var(--green);display:inline-flex;align-items:center;min-height:32px}
+.detail-head>div:first-child{min-width:0}
+.detail-head h2{overflow-wrap:anywhere}
+.location-note,.location-coord{overflow-wrap:anywhere}
+@media(max-width:760px){.detail-location{padding:16px 18px 12px}.location-map iframe{height:210px}}
+@media(max-width:620px){.detail-head{flex-wrap:wrap}.detail-value{text-align:left}.location-map iframe{height:190px}}
+@media print{.detail-location{display:none}}

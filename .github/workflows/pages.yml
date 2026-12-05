@@ -32,9 +32,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      # 최근 24개월 롤링 재집계: OA-21275 매매 + OA-21276 전월세(2024/2025 ZIP·현재 CSV)
+      # 최근 60개월 롤링 재집계: OA-21275 매매 + 국토교통부 과거 매매 + OA-21276 전월세(2021~2025 ZIP·현재 CSV)
+      # 과거 연도 보관본은 불변이므로 캐시해 재다운로드를 줄인다.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data/raw/rent_2021.zip
+            data/raw/rent_2021.csv
+            data/raw/rent_2022.zip
+            data/raw/rent_2022.csv
+            data/raw/rent_2023.zip
+            data/raw/rent_2023.csv
+            data/raw/sale_molit_2021.csv
+            data/raw/sale_molit_2022.csv
+            data/raw/sale_molit_2023.csv
+            data/raw/sale_molit_2024.csv
+            data/raw/sale_molit_2025.csv
+            data/raw/sale_molit_2026.csv
+          key: hist-raw-v2-${{ hashFiles('scripts/rebuild_prices.py') }}
+          restore-keys: |
+            hist-raw-v2-
       # 원자료 다운로드가 일시 실패해도 기존 data.json으로 배포를 계속한다.
-      - name: Refresh rolling 24-month prices
+      - name: Refresh rolling 60-month prices
         continue-on-error: true
         run: python scripts/rebuild_prices.py --download
       # 일별 배치: 모든 데이터 재빌드 + 메타 재계산 + 스탬프 + data.js 재생성 + 검증
