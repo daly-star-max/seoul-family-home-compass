@@ -29,6 +29,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      # 최근 24개월 롤링 재집계: OA-21275 매매 + OA-21276 전월세(2024/2025 ZIP·현재 CSV)
+      # 원자료 다운로드가 일시 실패해도 기존 data.json으로 배포를 계속한다.
+      - name: Refresh rolling 24-month prices
+        continue-on-error: true
+        run: python scripts/rebuild_prices.py --download
       # 일별 배치: 모든 데이터 재빌드 + 메타 재계산 + 스탬프 + data.js 재생성 + 검증
       - run: node scripts/daily-update.mjs
       - uses: actions/upload-pages-artifact@v3

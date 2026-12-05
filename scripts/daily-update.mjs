@@ -10,12 +10,11 @@
 // 사용: node scripts/daily-update.mjs [--keep-asof] [--source=website/data.json]
 //
 // ⚠️ 데이터 신선도에 대한 정직한 고지:
-//   이 스크립트는 번들에 포함된 스냅샷에서 모든 것을 다시 빌드한다. 실제 거래 데이터
+//   이 스크립트는 website/data.json 스냅샷에서 모든 것을 다시 빌드한다. 실제 거래 데이터
 //   (apartments[].prices.*.{current,currentN,currentPeriod,series,changes,...})는
-//   "더 새로운 원자료"가 추가/재수집되지 않는 한 변하지 않는다. 저장소에는 실시간
-//   서울시 API 키나 원본 실거래 CSV가 없고, 원본 파이프라인(verification/source_scripts/*)
-//   도 로컬 스냅샷을 읽는다. 진짜 "최근(최신)" 거래로 갱신하려면 최신 원자료를
-//   website/data.json 으로 제공하거나 원본 집계 파이프라인을 최신 CSV로 다시 돌려야 한다.
+//   그 앞 단계인 scripts/rebuild_prices.py 가 최신 원자료(OA-21275 매매 + OA-21276
+//   전월세 2024/2025 ZIP·현재 CSV)를 받아 최근 24개월 롤링으로 다시 집계할 때 갱신된다.
+//   이 스크립트만 단독 실행하면 거래 값은 그대로다.
 //   (meta.dataSnapshotDate 에 실제 스냅샷 기준일을 보존한다.)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,7 +55,7 @@ if (originalSnapshot) data.meta.dataSnapshotDate = originalSnapshot;
 const apartments = data.apartments;
 data.meta.apartmentCount = apartments.length;
 
-// 후보 375곳·25구·구별 15곳 구조 재확인(가능한 범위에서)
+// 후보 741곳·25구·구별 최대 30곳 구조 재확인(가능한 범위에서)
 const districts = [...new Set(apartments.map(a => a.district))];
 data.meta.districtCount = districts.length;
 
@@ -94,12 +93,12 @@ if (!keepAsOf) data.meta.asOf = today;
 data.meta.lastUpdated = nowIso;
 data.meta.batchDate = today;
 data.meta.updateCadence = 'daily';
-data.meta.updateMode = 'daily batch (node scripts/daily-update.mjs): rebuild + re-derive + restamp; transaction data only changes when newer raw data is provided';
+data.meta.updateMode = 'daily batch (node scripts/daily-update.mjs): rebuild + re-derive + restamp; transactions refreshed by scripts/rebuild_prices.py from the latest Seoul raw files';
 data.meta.timezone = data.meta.timezone || 'Asia/Seoul';
 
 // 원자료 스냅샷 한계 문구 유지(없으면 추가)
 data.meta.limitations = Array.isArray(data.meta.limitations) ? data.meta.limitations : [];
-const note = `데이터 신선도: 일별 배치는 매일 재빌드·재계산·재스탬프하지만, 실제 거래 값은 더 새로운 원자료가 제공되지 않으면 변하지 않음. 실제 스냅샷 기준일=${data.meta.dataSnapshotDate || '미상'}, 원자료 조회일=스냅샷 기준이며 최신 원자료 전체 재다운로드 없음.`;
+const note = `데이터 신선도: 일별 배치는 매일 재빌드·재계산·재스탬프한다. 거래 값은 그 앞 단계의 scripts/rebuild_prices.py가 최신 서울시 원자료를 받아 최근 24개월 롤링으로 다시 집계할 때 갱신된다. 실제 스냅샷 기준일=${data.meta.dataSnapshotDate || '미상'}, 집계창=${data.meta.periodStart || '미상'}~${data.meta.periodEnd || '미상'}.`;
 if (!data.meta.limitations.some(s => s.startsWith('데이터 신선도:'))) data.meta.limitations.push(note);
 
 // ---- revision ----
