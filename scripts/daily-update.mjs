@@ -105,7 +105,8 @@ if (!data.meta.limitations.some(s => s.startsWith('데이터 신선도:'))) data
 data.meta.revision = { ...(data.meta.revision || {}) };
 data.meta.revision.date = today;
 if (!data.meta.revision.canonicalURL) data.meta.revision.canonicalURL = CANONICAL_URL;
-data.meta.revision.dataSnapshotChanged = false; // 새로운 원자료가 추가되지 않은 한
+data.meta.revision.dataSnapshotChanged =
+  data.meta.revision.dataSnapshotChanged === true || !!(data.meta.transactionRefresh && data.meta.transactionRefresh.snapshotDate);
 
 // ---- 최종 검증 + 쓰기 ----
 validateData(data);

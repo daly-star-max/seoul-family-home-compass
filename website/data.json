@@ -72,10 +72,10 @@
   "revision": {
    "version": "v4",
    "date": "2026-12-05",
-   "focus": "375개 관리단지·24/34/44평형 참고(59/84/114㎡ 구간)·가격6종 확장",
-   "dataSnapshotChanged": false,
+   "focus": "741개 관리단지·24/34/44평형 참고(59/84/114㎡ 구간)·가격6종 확장",
+   "dataSnapshotChanged": true,
    "scopeExpanded": true,
-   "newRawDownload": false,
+   "newRawDownload": true,
    "canonicalURL": "https://daly-star-max.github.io/seoul-family-home-compass/",
    "qrContainsOnlyURL": true,
    "phoneStartsNewSession": true
@@ -257,7 +257,7 @@
    "fuzzyAliasMatches": [],
    "fuzzyAliasMatchCount": 0
   },
-  "webDataScope": "375관리단지×3면적의 매매·명시적신규전세. 갱신·미상은 제출 지식 JSON, 전체 참고전세는 full JSON에 별도 보존.",
+  "webDataScope": "741개 관리단지×3면적의 매매·명시적 신규전세. 갱신·미상은 지식 JSON, 전체 참고전세는 전체 데이터 JSON에 별도 보존.",
   "districtCount": 25,
   "candidatesPerDistrictMax": 30,
   "districtCounts": {
@@ -291,13 +291,13 @@
    "종로구": 21
   },
   "dataSnapshotDate": "2026-12-03",
-  "lastUpdated": "2026-12-05T02:27:15.200Z",
+  "lastUpdated": "2026-12-05T02:32:41.935Z",
   "batchDate": "2026-12-05",
   "updateCadence": "daily",
   "updateMode": "daily batch (node scripts/daily-update.mjs): rebuild + re-derive + restamp; transactions refreshed by scripts/rebuild_prices.py from the latest Seoul raw files",
   "transactionRefresh": {
    "role": "최근 24개월 실거래·전월세 롤링 재집계",
-   "refreshedAt": "2026-12-05T11:27:14+09:00",
+   "refreshedAt": "2026-12-05T11:32:41+09:00",
    "snapshotDate": "2026-12-03",
    "window": [
     "2024-12-01",
@@ -334,7 +334,7 @@
    "retrievedAt": "2026-10-29",
    "datasetUpdatedAt": "2026-10-28",
    "rawRows": 337118,
-   "notes": "보존2024·2025·2026 접수연도CSV, 계약일2024-10~2026-09,375관리단지3면적 확장. 최신재다운로드없음."
+   "notes": "OA-21275 최신 CSV를 매일 다시 받아 2024-12-01~2026-11-30 최근 24개월로 재집계. 741개 관리단지 3면적 확장. 스냅샷 기준일 2026-12-03."
   },
   {
    "id": "rent",
@@ -344,7 +344,7 @@
    "retrievedAt": "2026-10-29",
    "datasetUpdatedAt": "2026-10-28",
    "rawRows": 2083643,
-   "notes": "보존2024ZIP·2025ZIP·2026CSV에서375관리단지3면적 확장. 신규/갱신/미상보존. 최신재다운로드없음.",
+   "notes": "OA-21276 2024 ZIP·2025 ZIP·현재 CSV를 매일 다시 받아 2024-12-01~2026-11-30 최근 24개월로 재집계. 741개 관리단지 3면적 확장, 신규/갱신/미상 보존, 보관본 간 동일 관측필드는 최대 관측횟수로 병합.",
    "snapshotFiles": [
     {
      "year": 2024,
@@ -6350,7 +6350,7 @@
   "schoolCrossDistrictLinks": 707,
   "academyZeroLowerBoundApartmentCount": 7,
   "dataSnapshotChanged": false,
-  "scopeNote": "보존한 동일 원스냅샷을375관리단지에재계산. 원자료 전체를 최신으로 다시 다운로드하지 않음.",
+  "scopeNote": "보존한 동일 교육 원스냅샷을 741개 관리단지에 재계산. 교육 원자료는 최신으로 다시 다운로드하지 않음.",
   "academyInstitutionListNote": "학교목록은반경내전부;학원기관목록은최대8개예시이며총수는전체원기관으로별도계산."
  },
  "routeMeta": {

@@ -1039,6 +1039,38 @@ def main():
         ),
     })
 
+    # 루트 sources·educationMeta·revision의 오래된 기간·규모 문구를 현재 집계에 맞춘다.
+    for s in site.get("sources", []):
+        if s.get("name") == "서울시 부동산 실거래가 정보":
+            s["notes"] = (
+                f"OA-21275 최신 CSV를 매일 다시 받아 {window_start}~{window_end} "
+                f"최근 24개월로 재집계. {len(apartments)}개 관리단지 3면적 확장. "
+                f"스냅샷 기준일 {snapshot_date}."
+            )
+        elif s.get("name") == "서울시 부동산 전월세가 정보":
+            s["notes"] = (
+                f"OA-21276 2024 ZIP·2025 ZIP·현재 CSV를 매일 다시 받아 "
+                f"{window_start}~{window_end} 최근 24개월로 재집계. "
+                f"{len(apartments)}개 관리단지 3면적 확장, 신규/갱신/미상 보존, "
+                "보관본 간 동일 관측필드는 최대 관측횟수로 병합."
+            )
+    em = site.get("educationMeta")
+    if isinstance(em, dict):
+        em["scopeNote"] = (
+            f"보존한 동일 교육 원스냅샷을 {len(apartments)}개 관리단지에 재계산. "
+            "교육 원자료는 최신으로 다시 다운로드하지 않음."
+        )
+    meta["webDataScope"] = (
+        f"{len(apartments)}개 관리단지×3면적의 매매·명시적 신규전세. "
+        "갱신·미상은 지식 JSON, 전체 참고전세는 전체 데이터 JSON에 별도 보존."
+    )
+    rev = meta.setdefault("revision", {})
+    rev["focus"] = (
+        f"{len(apartments)}개 관리단지·24/34/44평형 참고(59/84/114㎡ 구간)·가격6종 확장"
+    )
+    rev["newRawDownload"] = True
+    rev["dataSnapshotChanged"] = True
+
     lim = meta.setdefault("limitations", [])
     lim[:] = [
         s for s in lim
