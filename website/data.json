@@ -224,7 +224,7 @@
    "종로구": 21
   },
   "dataSnapshotDate": "2026-10-29",
-  "lastUpdated": "2026-12-05T01:29:34.114Z",
+  "lastUpdated": "2026-12-05T01:36:47.947Z",
   "batchDate": "2026-12-05",
   "updateCadence": "daily",
   "updateMode": "daily batch (node scripts/daily-update.mjs): rebuild + re-derive + restamp; transaction data only changes when newer raw data is provided"
