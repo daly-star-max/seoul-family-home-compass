@@ -31,7 +31,6 @@
    "단지명은 자치구·법정동·정규화명/검토 별칭으로 연결; 복수하위단지 관리단위는 합산되므로 부동산 포털 단지경계와 다를 수 있음.",
    "실거래 원자료에 식별키가 없어 동일필드의 독립계약을 오인삭제하지 않기 위해 중복제거하지 않음.",
    "서울시 관리목록의 일부 세대수 결측·누락으로 완전한 서울 규모순위를 보장하지 않음.",
-   "분석기간은 달력상 완료월 24개월이며 최근월도 지연신고·정정으로 추후 달라질 수 있음.",
    "전세 원문에는 해제·민간/공공 구분필드가 없으며 원면적 필드는 임대면적이다.",
    "2025 전세ZIP 내부 반복관측행 존재. 원행을 삭제하지 않으며 독립계약수로 해석하지 않는다. 비교 양끝분기에 반복관측이 있으면 변화율 보류.",
    "입력한 이사월·침실수·통근도착시각·생활권은 희망조건이고 현재 자료로 충족여부를 확정하지 않는다.",
@@ -393,13 +392,13 @@
    "종로구": 21
   },
   "dataSnapshotDate": "2026-12-03",
-  "lastUpdated": "2026-12-05T04:49:50.218Z",
+  "lastUpdated": "2026-12-05T04:56:30.627Z",
   "batchDate": "2026-12-05",
   "updateCadence": "daily",
   "updateMode": "daily batch (node scripts/daily-update.mjs): rebuild + re-derive + restamp; transactions refreshed by scripts/rebuild_prices.py from the latest Seoul/MOLIT raw files",
   "transactionRefresh": {
    "role": "최근 60개월 실거래·전월세 롤링 재집계",
-   "refreshedAt": "2026-12-05T13:49:25+09:00",
+   "refreshedAt": "2026-12-05T13:56:29+09:00",
    "snapshotDate": "2026-12-03",
    "window": [
     "2021-12-01",

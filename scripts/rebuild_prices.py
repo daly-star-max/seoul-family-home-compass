@@ -1300,6 +1300,7 @@ def main():
         if not (s.startswith("가격·전세 집계는") or s.startswith("전세 원자료")
                 or s.startswith("명칭·법정동") or s.startswith("마지막 월")
                 or s.startswith("원자료 조회일은")
+                or s.startswith("분석기간은")
                 or s.startswith("매매 과거 자료는")
                 or s.startswith("데이터 신선도: 일별 배치"))
     ]
