@@ -10,7 +10,7 @@ const AREA_KEYS=D.meta.areaOrder||['59','84','114'];
 const PYEONG_REFERENCE={'59':'24','84':'34','114':'44'};
 const areaLabel=(key=state.size)=>`${PYEONG_REFERENCE[String(key)]||'—'}평형 참고 · 전용 ${key}㎡ 구간`;
 const areaRange=(key=state.size)=>`${key}≤㎡<${Number(key)+1}`;
-const PER_DISTRICT=D.meta.candidatesPerDistrict||15;
+const PER_DISTRICT=D.meta.candidatesPerDistrict||30;
 const fitColorIndex=n=>n===0?0:Math.min(5,Math.ceil(n/PER_DISTRICT*5));
 
 const $=id=>document.getElementById(id);
@@ -102,7 +102,7 @@ function renderDetail(){const a=A.find(a=>a.id===state.selected);if(!a){$('detai
 }
 function toggleCompare(id){const i=state.compare.indexOf(id);if(i>=0)state.compare.splice(i,1);else if(state.compare.length<3)state.compare.push(id);else{return toast('최대 3곳까지 비교할 수 있습니다. 한 곳을 먼저 빼주세요.')}renderCards();renderComparison();toast(i>=0?'비교 목록에서 제외했습니다.':'비교 목록에 담았습니다.');}
 
-function renderSources(){const selectedRows=(D.meta.observationCounts?.sale||0)+(D.meta.observationCounts?.rentAll||0);const sources=[['아파트 · 실거래',`서울시 공동주택·매매·전월세 원자료를 연결했습니다. ${A.length}개 후보, 59·84·114㎡ 구간의 선택 신고행 ${fmt(selectedRows,0)}행입니다(전세 갱신·미상 포함). 화면 기본가격은 매매·신규 순수전세만 제공합니다.`, 'https://data.seoul.go.kr/dataList/OA-21275/S/1/datasetView.do'],['학교 · 학원',`초중고 ${fmt(D.educationMeta.schoolUniqueCount,0)}교의 등록좌표를 이용했습니다. 학원·교습소는 2026.10.27 등록 자료에서 같은 법정동 주소 확인 기관을 집계했습니다.`, 'https://data.seoul.go.kr/dataList/OA-23035/S/1/datasetView.do'],['지하철 · 거리',`서울 T-Data 역사 좌표와 2025.09.30 열차시각표를 이용했습니다. 시간은 정차·환승 가정을 더한 비교용 추정입니다.`, 'https://data.seoul.go.kr/dataList/OA-22522/L/1/datasetView.do'],['단지 선정 · 지도',`관리단지의 세대수 기준으로 구별 ${PER_DISTRICT}곳을 선정했습니다. 관리목록 임대 기록과 확인된 철거·중복 기록 등을 제외했습니다. 완전한 서울 전체 순위가 아닙니다.`, 'https://data.seoul.go.kr/dataList/OA-15818/A/1/datasetView.do']];
+function renderSources(){const selectedRows=(D.meta.observationCounts?.sale||0)+(D.meta.observationCounts?.rentAll||0);const sources=[['아파트 · 실거래',`서울시 공동주택·매매·전월세 원자료를 연결했습니다. ${A.length}개 후보, 59·84·114㎡ 구간의 선택 신고행 ${fmt(selectedRows,0)}행입니다(전세 갱신·미상 포함). 화면 기본가격은 매매·신규 순수전세만 제공합니다.`, 'https://data.seoul.go.kr/dataList/OA-21275/S/1/datasetView.do'],['학교 · 학원',`초중고 ${fmt(D.educationMeta.schoolUniqueCount,0)}교의 등록좌표를 이용했습니다. 학원·교습소는 2026.10.27 등록 자료에서 같은 법정동 주소 확인 기관을 집계했습니다.`, 'https://data.seoul.go.kr/dataList/OA-23035/S/1/datasetView.do'],['지하철 · 거리',`서울 T-Data 역사 좌표와 2025.09.30 열차시각표를 이용했습니다. 시간은 정차·환승 가정을 더한 비교용 추정입니다.`, 'https://data.seoul.go.kr/dataList/OA-22522/L/1/datasetView.do'],['단지 선정 · 지도',`관리단지의 세대수 기준으로 구별 최대 ${PER_DISTRICT}곳을 선정했습니다. 관리목록 임대 기록과 확인된 철거·중복 기록 등을 제외했습니다. 완전한 서울 전체 순위가 아닙니다.`, 'https://data.seoul.go.kr/dataList/OA-15818/A/1/datasetView.do']];
  $('source-grid').innerHTML=sources.map(([title,desc,url])=>`<article class="source-item"><h3>${title}</h3><p>${desc}</p><a href="${url}" target="_blank" rel="noopener noreferrer">공식 데이터 확인 ↗</a></article>`).join('');
 }
 
