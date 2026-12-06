@@ -52,7 +52,7 @@ const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function decorate(){document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));}
 let toastTimer;
 function toast(text){$('toast').textContent=text;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2800);}
-function resultList(){let out=A.filter(a=>(!state.district||a.district===state.district)&&(!state.query||(a.name+a.district+a.dong).toLowerCase().includes(state.query.toLowerCase()))&&(!state.within||inBudget(a)));
+function resultList(){/* 검색어를 입력했을 때는 예산 필터로 단지가 숨지 않도록 한다(이름으로 찾은 단지는 예산 상태 표시와 함께 보여준다). */let out=A.filter(a=>(!state.district||a.district===state.district)&&(!state.query||(a.name+a.district+a.dong).toLowerCase().includes(state.query.toLowerCase()))&&(!state.within||state.query||inBudget(a)));
  out.sort((a,b)=>{const ap=price(a).current,bp=price(b).current;
   if(state.sort==='newest')return String(b.approval||'').localeCompare(String(a.approval||''));
   if(state.sort==='households')return b.households-a.households;
