@@ -38,16 +38,20 @@
 }
 
 /* ---------- Page Foundation ---------- */
+:root{--font-base:16px;--line-height:1.6}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;font-size:var(--font-base)}
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:'Nanum Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  font-size:14px;
   letter-spacing:-.025em;
+  line-height:var(--line-height);
   min-height:100vh;
 }
+h1{font-size:2.4rem;font-weight:700;line-height:1.3}
+h2{font-size:2rem;font-weight:700;line-height:1.4}
+h3{font-size:1.6rem;font-weight:700;line-height:1.5}
 
 /* Remove default focus outline replacement (keep accessible focus) */
 button,a,input,select,summary{-webkit-tap-highlight-color:transparent}
@@ -524,11 +528,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
   border:1px solid #333333;
   background:var(--subtle);
   border-radius:6px;
-  padding:11px 12px;
-  font-size:13px;
-  line-height:1.5;
+  padding:12px 14px;
+  font-size:15px;
+  line-height:1.6;
   color:var(--ink);
-  min-height:44px;
+  min-height:48px;
 }
 
 .filters input::placeholder,.filters textarea::placeholder{
@@ -734,22 +738,22 @@ input[type=range]{
 }
 
 .metrics article{
-  padding:14px 12px;
+  padding:18px 16px;
   background:var(--subtle);
-  border-radius:6px;
+  border-radius:8px;
   display:flex;
   flex-direction:column;
-  gap:6px;
+  gap:8px;
 }
 
 .metrics article>span{
-  font-size:11px;
+  font-size:13px;
   color:var(--muted);
 }
 
 .metrics p{
-  font-size:10px;
-  line-height:1.7;
+  font-size:12px;
+  line-height:1.6;
   color:var(--muted);
 }
 
@@ -761,16 +765,16 @@ input[type=range]{
 }
 
 .metrics strong{
-  font-size:28px;
+  font-size:32px;
   line-height:1.3;
   color:var(--ink);
 }
 
 .metrics .pending-metric{
   display:block;
-  font-size:22px;
-  line-height:1.9;
-  letter-spacing:-.05em;
+  font-size:26px;
+  line-height:1.8;
+  letter-spacing:-.03em;
   color:var(--muted);
 }
 
@@ -1028,7 +1032,7 @@ select{
 }
 
 .candidate h3{
-  font-size:16px;
+  font-size:18px;
   font-weight:700;
   color:var(--ink);
   margin-bottom:8px;
@@ -1040,7 +1044,7 @@ select{
 
 .candidate .district-tag{
   display:inline-block;
-  font-size:10px;
+  font-size:12px;
   text-transform:uppercase;
   letter-spacing:.1em;
   color:var(--muted);
@@ -1049,7 +1053,7 @@ select{
 }
 
 .candidate .households{
-  font-size:13px;
+  font-size:15px;
   color:var(--muted);
 }
 
@@ -1064,73 +1068,76 @@ select{
 }
 
 .price-row strong{
-  font-size:22px;
+  font-size:24px;
   color:var(--ink);
 }
 
 .price-row .delta{
-  font-size:11px;
+  font-size:13px;
 }
 
 /* Price caption */
 .price-caption{
-  font-size:11px;
+  font-size:13px;
   color:var(--muted);
   margin-top:4px;
 }
 
 /* Sparkline */
 .sparkline{
-  height:28px;
+  height:32px;
   margin:8px 0;
 }
 
 .sparkline svg{
   width:180px;
-  height:24px;
+  height:28px;
 }
 
 /* Card facts */
 .card-facts{
   display:flex;
-  gap:16px;
-  margin-top:12px;
-  font-size:11px;
+  gap:18px;
+  margin-top:14px;
+  font-size:13px;
   color:var(--muted);
 }
 
 .card-facts span{
   display:flex;
   align-items:center;
-  gap:6px;
+  gap:8px;
 }
 
 .card-facts span svg{
-  width:14px;
-  height:14px;
+  width:16px;
+  height:16px;
   flex-shrink:0;
 }
 
 /* Status badge */
 .status{
-  display inline-flex align-items-center gap 4px;
-  font-size 11px color var(--muted);
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:13px;
+  color:var(--muted);
 }
 
 /* Empty state */
 .empty-state{
-  padding:60px 20px;
+  padding:48px 24px;
   text-align:center;
 }
 
 .empty-state h3{
-  font-size:16px;
+  font-size:18px;
   color:var(--muted);
   margin-bottom:12px;
 }
 
 .empty-state p{
-  font-size:13px;
+  font-size:15px;
   color:var(--muted);
   max-width:360px;
   margin:0 auto;
@@ -1145,7 +1152,7 @@ select{
 }
 
 .list-actions .textbtn{
-  font-size:11px;
+  font-size:13px;
 }
 
 /* ---------- Detail Card ---------- */
