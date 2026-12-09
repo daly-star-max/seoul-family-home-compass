@@ -2,68 +2,68 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#143e37">
-  <meta name="description" content="서울 25개 구 대단지 741곳의 실거래 가격과 교육·교통 여건을 가족의 예산에 맞춰 비교하는 서울 이사 나침반.">
+  <meta name="theme-color" content="#39ff14">
+  <meta name="description" content="서울 25개 구 대단지 741곳의 실거래 가격과 교육·교통 여건을 가족의 예산에 맞춰 비교하는 서울 이사 나침반">
   <title>우리집 다음 주소 | 서울 가족 이사 나침반</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#results">비교 결과로 바로가기</a>
-<header class="topbar">
-  <a href="#" class="brand" aria-label="우리집 다음 주소 홈"><span class="brand-icon"><svg viewBox="0 0 30 30" fill="none"><path d="M5 14 15 5l10 9v12H5Z" stroke="currentColor" stroke-width="1.8"/><path d="m12 20 7-8-2 10-5-2Z" fill="currentColor"/></svg></span><span>우리집 다음 주소<small>SEOUL FAMILY HOME COMPASS</small></span></a>
-  <nav aria-label="주요 메뉴"><a href="#explore" class="active">서울 탐색</a><a href="#compare">우리 집 후보 비교</a><button class="navbtn" data-action="methods">데이터와 기준</button></nav>
-  <a class="outline small qr-nav" href="#mobile-access">휴대폰으로 열기</a><button class="outline small" data-action="print"><span data-icon="download"></span> 결과 인쇄</button>
-</header>
-<main>
-<section class="intro" id="explore">
-  <div><div class="eyebrow"><span class="live-dot"></span> 25 DISTRICTS · YOUR NEXT HOME</div><h1>서울에서 찾는,<br class="mobile-br"> <em>우리 가족의 다음 주소.</em></h1><p>혼자여도, 둘이어도, 아이들과 함께여도. 예산과 일상을 함께 비교합니다.</p></div>
-  <div class="intro-meta"><span class="tag">공공데이터 기반 · 직접 집계</span><strong id="data-asof">2026.12.05</strong> 기준<small id="price-window-note">가격 분석 2021.12 – 2026.11<br>현재 대표가격 2026.09–11</small></div>
-</section>
-<section id="mobile-access" class="mobile-access card" aria-labelledby="mobile-title">
-  <button class="qr-preview" id="open-qr" aria-label="휴대폰 접속 QR코드 크게 보기"><img src="assets/site-qr.svg" width="150" height="150" alt="우리집 다음 주소 공개 웹사이트 접속 QR코드"><span>QR 크게 보기</span></button>
-  <div class="mobile-copy"><span class="overline">SCAN &amp; CONTINUE · v4</span><h2 id="mobile-title">휴대폰에서도 바로 열어보세요</h2><p>휴대폰 카메라로 QR코드를 비추고, 나타나는 주소를 누르세요.</p><p class="qr-privacy">웹 주소만 공유합니다. 이 기기의 가족·예산 입력은 전송되지 않으며, 휴대폰에서는 새 세션으로 시작합니다.</p><div class="qr-actions"><button class="outline small" id="copy-site-url">웹 주소 복사</button><a class="outline small" id="download-qr" href="assets/site-qr.png" download="Seoul_Family_Home_QR_v4.png">QR 이미지 저장</a><a class="textbtn" href="https://daly-star-max.github.io/seoul-family-home-compass/" target="_blank" rel="noopener noreferrer">웹사이트 직접 열기 ↗</a></div><label class="sr-only" for="site-url-text">접속 주소 · 수동 복사 가능</label><input id="site-url-text" class="site-url-text" type="text" readonly value="https://daly-star-max.github.io/seoul-family-home-compass/"><p id="site-url-status" class="qr-status" role="status" aria-live="polite"></p></div>
-</section>
-<div class="workspace">
-<aside class="filters" aria-label="가족 조건 입력">
-  <div class="filter-head"><span class="mini-icon" data-icon="sliders"></span><h2>우리 가족의 조건</h2><button id="reset" class="textbtn">초기화</button></div>
-  <div class="family-strip"><span data-icon="family"></span><div><b id="family-summary">성인 2명 · 자녀 3명</b><small>시작값은 조정 가능한 시연 예시입니다.</small></div></div>
-  <div class="field"><label for="family-type">가족 구성</label><select id="family-type"><option value="single">나 혼자</option><option value="couple">부부</option><option value="children" selected>자녀와 함께</option></select></div>
-  <div id="children-fields"><div class="form-pair"><div class="field"><label for="adult-count">성인 수</label><select id="adult-count"><option value="1">1명</option><option value="2" selected>2명</option></select></div><div class="field"><label for="child-count">자녀 수</label><input id="child-count" type="number" min="1" max="10" value="3"></div></div><div class="field"><label>자녀별 나이 <span>학년은 별도 확인</span></label><div id="child-ages" class="age-inputs"></div></div></div>
-  <div class="field"><label>거래 방식</label><div class="segmented" id="mode"><button data-value="sale" class="selected">매매</button><button data-value="rent">전세</button></div><small id="mode-help">해제 제외 · 계약일 기준 실거래</small></div>
-  <div class="field"><label><span id="budget-label">매매 가격 범위</span><span>억원</span></label><div class="form-pair"><div class="field"><label for="budget-min">최소</label><div class="budget-input"><input id="budget-min" type="number" placeholder="하한" value="0" min="0" max="1000" step="0.1" aria-label="매매 가격 하한 억원"><span>억</span></div></div><div class="field"><label for="budget">최대</label><div class="budget-input"><input id="budget" type="number" placeholder="상한" value="15" min="0.1" max="1000" step="0.1" aria-label="매매 가격 상한 억원"><span>억 원</span></div></div></div><input id="budget-range" type="range" value="15" min="0.5" max="50" step="0.5" aria-label="가격 상한 조절"><div class="range-label"><span>0.5억</span><span>50억</span></div><small id="budget-both">매매 15억 · 전세 8억 — 각각 유지</small></div>
-  <div class="field"><label for="cost-mode">세금·중개·이사·수리비</label><select id="cost-mode"><option value="separate">위 예산과 별도</option><option value="included">위 예산에 포함</option></select><div id="cost-entry" hidden><label for="extra-cost">예상 부대비용 총액 (만원)</label><input id="extra-cost" type="number" min="0" step="100" placeholder="미정이면 비워두세요"></div><small id="effective-budget" aria-live="polite"></small></div>
-  <div class="field"><label id="area-label">평형 참고 / 실제 집계면적</label><div class="segmented" id="size" role="group" aria-labelledby="area-label" aria-describedby="area-explanation"><button data-value="59" aria-label="24평형 참고, 전용 59 이상 60 미만 제곱미터">24평형<small>59㎡ 구간</small></button><button data-value="84" class="selected" aria-label="34평형 참고, 전용 84 이상 85 미만 제곱미터">34평형<small>84㎡ 구간</small></button><button data-value="114" aria-label="44평형 참고, 전용 114 이상 115 미만 제곱미터">44평형<small>114㎡ 구간</small></button></div><small id="area-explanation">평형은 요청하신 검색용 참고 호칭입니다. 실제 집계는 [59,60)·[84,85)·[114,115)㎡이며, 공급평형·방 수는 단지마다 다릅니다.</small></div>
-  <details class="condition-group" open><summary>출근 조건 <span>성인별 입력</span></summary><div id="commute-fields"></div><div class="field"><label for="commute-person">카드·정렬에 사용할 출근자</label><select id="commute-person"><option value="0">본인</option><option value="1">배우자 / 성인 2</option></select></div><small>시간 추정 지원: 여의도역·광화문역·강남역. 자유입력은 상담에 전달하며 미지원 경로는 미확인입니다.</small></details>
-  <details class="condition-group"><summary>이사·공간·우선순위 <span>선택 입력</span></summary><div class="field"><label for="move-month">이사 예정월</label><input id="move-month" type="month"></div><div class="form-pair"><div class="field"><label for="bedrooms">필요한 침실 수</label><input id="bedrooms" type="number" min="1" max="10" placeholder="미정"></div><div class="field"><label for="min-area">최소 전용 ㎡</label><input id="min-area" type="number" min="1" max="500" placeholder="미정"></div></div><div class="field"><label for="study-space">공부·재택·생활 공간</label><input id="study-space" type="text" maxlength="300" placeholder="예: 별도 공부방 또는 재택 공간"></div><div class="field"><label for="keep-area">유지할 학교·학원·생활권</label><textarea id="keep-area" rows="3" maxlength="500" placeholder="원하는 지역 또는 조건만 입력"></textarea></div><div class="field"><label>중요도 순서 <span>위로·아래로 이동</span></label><ol id="priorities" class="priority-list"></ol><small>사용자 순서를 상담에 전달합니다. 종합점수를 만들지 않습니다.</small></div><small>침실·입주 가능일·생활권 연결 여부는 확보 자료로 확정할 수 없어 확인 목록에 표시합니다.</small></details>
-  <label class="check"><input type="checkbox" id="within" checked><span>가격 조건 내 후보만 보기</span></label>
-  <div class="filter-note"><span data-icon="info"></span><p>과거 실거래의 중앙값과 예산을 비교합니다. 현재 매물, 대출 승인, 실제 입주 가능 여부는 별도 확인이 필요합니다.</p></div>
-    <div class="privacy-note">입력한 가족 조건은 이 화면에서만 계산합니다.</div>
-</aside>
-<div class="content">
-  <section id="family-context" class="family-context" aria-live="polite"></section>
-  <section class="metrics" aria-label="탐색 요약">
-    <article><span>비교하는 대단지</span><strong id="metric-all">375<small>곳</small></strong><p>서울 25개 구 · 구별 최대 30곳 · 관리단지</p></article>
-    <article class="accent"><span>우리 예산 안 참고 후보</span><strong id="metric-fit">–<small>곳</small></strong><p id="metric-fit-desc">현재 조건으로 집계 중</p></article>
-    <article><span>가격을 확인한 후보</span><strong id="metric-covered">–<small>곳</small></strong><p id="metric-covered-desc">2026.07–09 거래 기준</p></article>
-    <article><span>초·중·고 탐색 반경</span><strong>1<small>km</small></strong><p>단지 좌표 기준 직선 반경</p></article>
+  <a class="skip" href="#results">비교 결과로 바로가기</a>
+  <header class="topbar">
+    <a href="#" class="brand" aria-label="우리집 다음 주소 홈"><span class="brand-icon"><svg viewBox="0 0 30 30" fill="none"><path d="M5 14 15 5l10 9v12H5Z" stroke="currentColor" stroke-width="1.8"/><path d="m12 20 7-8-2 10-5-2Z" fill="currentColor"/></svg></span><span>우리집 다음 주소<small>SEOUL FAMILY HOME COMPASS</small></span></a>
+    <nav aria-label="주요 메뉴"><a href="#explore" class="active">서울 탐색</a><a href="#compare">우리 집 후보 비교</a><button class="navbtn" data-action="methods">데이터와 기준</button></nav>
+    <a class="outline small qr-nav" href="#mobile-access">휴대폰으로 열기</a><button class="outline small" data-action="print"><span data-icon="download"></span> 결과 인쇄</button>
+  </header>
+  <main>
+  <section class="intro" id="explore">
+    <div><div class="eyebrow"><span class="live-dot"></span> 25 DISTRICTS · YOUR NEXT HOME</div><h1>서울에서 찾는,<br class="mobile-br"> <em>우리 가족의 다음 주소.</em></h1><p>혼자여도, 둘이어도, 아이들과 함께여도. 예산과 일상을 비교합니다.</p></div>
+    <div class="intro-meta"><span class="tag">공공데이터 기반 · 직접 집계</span><strong id="data-asof">2026.12.05</strong> 기준<small id="price-window-note">가격 분석 2021.12 – 2026.11<br>현재 대표가격 2026.09–11</small></div>
   </section>
-  <section class="map-card card">
-    <div class="section-head"><div><span class="overline">01 / EXPLORE SEOUL</span><h2>우리 예산으로 펼쳐보는 서울</h2><p id="map-sub">구를 선택하면 그 지역의 30개 대단지를 확인할 수 있습니다.</p></div><button class="textbtn" id="all-districts">서울 전체 보기 ↗</button></div>
-    <div class="map-content"><div class="map-pane"><div class="map-modes segmented compact" id="map-mode"><button data-value="budget" class="selected">예산 안 후보 수</button><button data-value="price">후보 가격 분포</button></div><div id="map" role="group" aria-label="서울 25개 구 아파트 비교 지도"></div><div class="map-legend" id="map-legend"></div><div class="map-footnote">개략 경계도 · 구별 15개 후보의 집계 · 구 전체 시장 통계 아님 · 점은 선택 단지 등록좌표</div></div><div class="focus-pane" id="focus-pane"><span class="overline">YOUR NEXT NEIGHBORHOOD</span><h3>서울을 한눈에,<br>우리 가족 기준으로.</h3><p>진한 색일수록 현재 가격 조건에 맞는 대단지 후보가 많습니다.</p></div></div>
+  <section id="mobile-access" class="mobile-access card" aria-labelledby="mobile-title">
+    <button class="qr-preview" id="open-qr" aria-label="휴대폰 접속 QR코드 크게 보기"><img src="assets/site-qr.svg" width="150" height="150" alt="우리집 다음 주소 공개 웹사이트 접속 QR코드"><span>QR 크게 보기</span></button>
+    <div class="mobile-copy"><span class="overline">SCAN &amp; CONTINUE · v4</span><h2 id="mobile-title">휴대폰에서도 바로 열어보세요</h2><p>휴대폰 카메라로 QR코드를 비추고, 나타나는 주소를 누르세요.</p><p class="qr-privacy">웹 주소만 공유합니다. 이 기기의 가족·예산 입력은 전송되지 않으며, 휴대폰에서는 새 세션으로 시작합니다.</p><div class="qr-actions"><button class="outline small" id="copy-site-url">웹 주소 복사</button><a class="outline small" id="download-qr" href="assets/site-qr.png" download="Seoul_Family_Home_QR_v4.png">QR 이미지 저장</a><a class="textbtn" href="https://daly-star-max.github.io/seoul-family-home-compass/" target="_blank" rel="noopener noreferrer">웹사이트 직접 열기 ↗</a></div><label class="sr-only" for="site-url-text">접속 주소 · 수동 복사 가능</label><input id="site-url-text" class="site-url-text" type="text" readonly value="https://daly-star-max.github.io/seoul-family-home-compass/"><p id="site-url-status" class="qr-status" role="status" aria-live="polite"></p></div>
   </section>
-  <section id="results" class="results-section">
-    <div class="section-head result-head"><div><span class="overline">02 / SHORTLIST</span><h2><span id="district-heading">서울 전체</span> <span class="count" id="results-count">0</span></h2></div><div class="result-tools"><label class="search"><span data-icon="search"></span><input id="search" placeholder="단지명·지역 검색" aria-label="단지명 또는 지역 검색"></label><select id="sort" aria-label="단지 정렬"><option value="budget">예산 여유순</option><option value="households">세대수 많은 순</option><option value="price-desc">가격 높은 순</option><option value="school">초중고 많은 순</option><option value="station">역 가까운 순</option><option value="commute">선택 출근자 노선 추정순</option><option value="newest">관리목록 승인일 최근 순</option></select></div></div>
-    <div id="candidate-list" class="candidate-grid"></div><div class="list-actions"><button class="outline" id="show-more">후보 더 보기</button><button class="textbtn" id="export-csv"><span data-icon="download"></span> 전체 CSV 저장</button><button class="textbtn" id="export-monthly"><span data-icon="download"></span> 60개월 CSV 저장</button></div>
-  </section>
-  <section class="detail-card card" id="detail"><div id="detail-head"></div><div id="detail-location"></div><div id="detail-body"></div></section>
-  <section class="compare-section card" id="compare"><div class="section-head"><div><span class="overline">03 / FAMILY DECISION</span><h2>우리 집 후보, 나란히 비교</h2><p>카드의 비교 버튼으로 최대 3곳을 담아주세요.</p></div></div><div id="comparison"></div></section>
-  <section class="family-guide"><div><span class="overline">BEFORE YOUR NEXT MOVE</span><h2 id="guide-title">우리 가족의 하루에<br>맞는 집인가요?</h2><p>가격 비교 다음에는 가족의 하루를 비교해 보세요.</p></div><div class="guide-checks" id="guide-checks"><article><span>01</span><div><b>학교 배정과 전학 일정</b><p>근처 학교가 배정 학교인 것은 아닙니다. 실제 학년·배정 기준·다자녀 적용 여부를 교육지원청에 확인하세요.</p></div></article><article><span>02</span><div><b>가족에게 필요한 공간</b><p>59·84·114㎡ 구간의 가격 외에 침실 수, 공부 공간, 수납, 욕실, 관리비를 평면도와 현장에서 함께 확인하세요.</p></div></article><article><span>03</span><div><b>저녁 귀가 동선</b><p>학원 종료 후 귀가 경로와 출퇴근 혼잡도를 실제 이용 시간에 확인하세요.</p></div></article></div></section>
-  <section class="sources card" id="sources"><div class="section-head"><div><span class="overline">DATA, WITH CONTEXT</span><h2>숫자를 믿기 전에, 기준부터</h2><p>출처·집계기간·누락을 함께 공개합니다.</p></div><button class="outline small" data-action="methods">집계 방법 전체 보기</button></div><div id="source-grid" class="source-grid"></div><p class="source-disclaimer">이 화면은 개별 단지의 거래사례를 요약한 탐색 도구입니다. 공식 가격지수·거래량 통계나 투자 추천을 제공하지 않습니다. 원자료는 지연 신고·정정·해제로 변경될 수 있습니다.</p></section>
-</div></div>
-</main>
-<footer><span class="brand-title">우리집 다음 주소</span><span>좋은 이사는, 우리 가족을 이해하는 데서 시작됩니다.</span><small>사내 생성형 AI 아이디어 · 2026</small></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-<dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title"></h2><button class="iconbutton" id="close-modal" aria-label="닫기">✕</button></div><div id="modal-body"></div></dialog>
-<script src="data.js"></script><script src="qr.js"></script><script src="app.js"></script>
-<datalist id="destinations"><option value="여의도역"></option><option value="광화문역"></option><option value="강남역"></option></datalist>
-</body></html>
+  <div class="workspace">
+  <aside class="filters" aria-label="가족 조건 입력">
+    <div class="filter-head"><span class="mini-icon" data-icon="sliders"></span><h2>우리 가족의 조건</h2><button id="reset" class="textbtn">초기화</button></div>
+    <div class="family-strip"><span data-icon="family"></span><div><b id="family-summary">성인 2명 · 자녀 3명</b><small>시작값은 조정 가능한 시연 예시입니다.</small></div></div>
+    <div class="field"><label for="family-type">가족 구성</label><select id="family-type"><option value="single">나 혼자</option><option value="couple">부부</option><option value="children" selected>자녀와 함께</option></select></div>
+    <div id="children-fields"><div class="form-pair"><div class="field"><label for="adult-count">성인 수</label><select id="adult-count"><option value="1">1명</option><option value="2" selected>2명</option></select></div><div class="field"><label for="child-count">자녀 수</label><input id="child-count" type="number" min="1" max="10" value="3"></div></div><div class="field"><label>자녀별 나이 <span>학년은 별도 확인</span></label><div id="child-ages" class="age-inputs"></div></div></div>
+    <div class="field"><label>거래 방식</label><div class="segmented" id="mode"><button data-value="sale" class="selected">매매</button><button data-value="rent">전세</button></div><small id="mode-help">해제 제외 · 계약일 기준 실거래</small></div>
+    <div class="field"><label><span id="budget-label">매매 가격 범위</span><span>억원</span></label><div class="form-pair"><div class="field"><label for="budget-min">최소</label><div class="budget-input"><input id="budget-min" type="number" placeholder="하한" value="0" min="0" max="1000" step="0.1" aria-label="매매 가격 하한 억원"><span>억</span></div></div><div class="field"><label for="budget">최대</label><div class="budget-input"><input id="budget" type="number" placeholder="상한" value="15" min="0.1" max="1000" step="0.1" aria-label="매매 가격 상한 억원"><span>억 원</span></div></div></div><input id="budget-range" type="range" value="15" min="0.5" max="50" step="0.5" aria-label="가격 상한 조절"><div class="range-label"><span>0.5억</span><span>50억</span></div><small id="budget-both">매매 15억 · 전세 8억 — 각각 유지</small></div>
+    <div class="field"><label for="cost-mode">세금·중개·이사·수리비</label><select id="cost-mode"><option value="separate">위 예산과 별도</option><option value="included">위 예산에 포함</option></select><div id="cost-entry hidden"><label for="extra-cost">예상 부대비용 총액 (만원)</label><input id="extra-cost" type="number" min="0" step="100" placeholder="미정이면 비워두세요"></div><small id="effective-budget" aria-live="polite"></small></div>
+    <div class="field"><label id="area-label">평형 참고 / 실제 집계면적</label><div class="segmented" id="size" role="group" aria-labelledby="area-label" aria-describedby="area-explanation"><button data-value="59" aria-label="24평형 참고, 전용 59 이상 60 미만 제곱미터">24평형<small>59㎡ 구간</small></button><button data-value="84" class="selected" aria-label="34평형 참고, 전용 84 이상 85 미만 제곱미터">34평형<small>84㎡ 구간</small></button><button data-value="114" aria-label="44평형 참고, 전용 114 이상 115 미만 제곱미터">44평형<small>114㎡ 구간</small></button></div><small id="area-explanation">평형은 요청하신 검색용 참고 호칭입니다. 실제 집계는 [59,60)·[84,85)·[114,115)㎡이며, 공급평형·방 수는 단지마다 다릅니다.</small></div>
+    <details class="condition-group" open><summary>출근 조건 <span>성인별 입력</span></summary><div id="commute-fields"></div><div class="field"><label for="commute-person">카드·정렬에 사용할 출근자</label><select id="commute-person"><option value="0">본인</option><option value="1">배우자 / 성인 2</option></select></div><small>시간 추정 지원: 여의도역·광화문역·강남역. 자유입력은 상담에 전달하며 미지원 경로는 미확인입니다.</small></details>
+    <details class="condition-group"><summary>이사·공간·우선순위 <span>선택 입력</span></summary><div class="field"><label for="move-month">이사 예정월</label><input id="move-month" type="month"></div><div class="form-pair"><div class="field"><label for="bedrooms">필요한 침실 수</label><input id="bedrooms" type="number" min="1" max="10" placeholder="미정"></div><div class="field"><label for="min-area">최소 전용 ㎡</label><input id="min-area" type="number" min="1" max="500" placeholder="미정"></div></div><div class="field"><label for="study-space">공부·재택·생활 공간</label><input id="study-space" type="text" maxlength="300" placeholder="예: 별도 공부방 또는 재택 공간"></div><div class="field"><label>중요도 순서 <span>위로·아래로 이동</span></label><ol id="priorities" class="priority-list"></ol><small>사용자 순서를 상담에 전달합니다. 종합점수를 만들지 않습니다.</small></div><small>침실·입주 가능일·생활권 연결 여부는 확보 자료로 확정할 수 있어 확인 목록에 표시합니다.</small></details>
+    <label class="check"><input type="checkbox" id="within" checked><span>가격 조건 내 후보만 보기</span></label>
+    <div class="filter-note"><span data-icon="info"></span><p>과거 실거래의 중앙값과 예산을 비교합니다. 현재 매물, 대출 승인, 실제 입주 가능 여부는 별도 확인이 필요합니다.</p></div>
+      <div class="privacy-note">입력한 가족 조건은 이 화면에서만 계산합니다.</div>
+  </aside>
+  <div class="content">
+    <section id="family-context" class="family-context" aria-live="polite"></section>
+    <section class="metrics" aria-label="탐색 요약">
+      <article><span>비교하는 대단지</span><strong id="metric-all">375<small>곳</small></strong><p>서울 25개 구 · 구별 최대 30곳 · 관리단지</p></article>
+      <article class="accent"><span>우리 예산 안 참고 후보</span><strong id="metric-fit">–<small>곳</small></strong><p id="metric-fit-desc">현재 조건으로 집계 중</p></article>
+      <article><span>가격을 확인한 후보</span><strong id="metric-covered">–<small>곳</small></strong><p id="metric-covered-desc">2026.07–09 거래 기준</p></article>
+      <article><span>초·중·고 탐색 반경</span><strong>1<small>km</small></strong><p>단지 좌표 기준 직선 반경</p></article>
+    </section>
+    <section class="map-card card">
+      <div class="section-head"><div><span class="overline">01 / EXPLORE SEOUL</span><h2>우리 예산으로 펼쳐보는 서울</h2><p id="map-sub">구를 선택하면 그 지역의 30개 대단지를 확인할 수 있습니다.</p></div><button class="textbtn" id="all-districts">서울 전체 보기 ↗</button></div>
+      <div class="map-content"><div class="map-pane"><div class="map-modes segmented compact" id="map-mode"><button data-value="budget" class="selected">예산 안 후보 수</button><button data-value="price">후보 가격 분포</button></div><div id="map" role="group" aria-label="서울 25개 구 아파트 비교 지도"></div><div class="map-legend" id="map-legend"></div><div class="map-footnote">개략 경계도 · 구별 15개 후보의 집계 · 구 전체 시장 통계 아님 · 점은 선택 singolo 등록좌표</div></div><div class="focus-pane" id="focus-pane"><span class="overline">YOUR NEXT NEIGHBORHOOD</span><h3>서울을 한눈에,<br>우리 가족 기준으로.</h3><p>진한 색일수록 현재 가격 조건에 맞는 대단지 후보가 많습니다.</p></div></div>
+    </section>
+    <section id="results" class="results-section">
+      <div class="section-head result-head"><div><span class="overline">02 / SHORTLIST</span><h2><span id="district-heading">서울 전체</span> <span class="count" id="results-count">0</span></h2></div><div class="result-tools"><label class="search"><span data-icon="search"></span><input id="search" placeholder="단지명·지역 검색" aria-label="단지명 또는 지역 검색"></label><select id="sort" aria-label="단지 정렬"><option value="budget">예산 여유순</option><option value="households">세대수 많은 순</option><option value="price-desc">가격 높은 순</option><option value="school">초중고 많은 순</option><option value="station">역 가까운 순</option><option value="commute">선택 출근자 노선 추정순</option><option value="newest">관리목록 승인일 최근 순</option></select></div></div>
+      <div id="candidate-list" class="candidate-grid"></div><div class="list-actions"><button class="outline" id="show-more">후보 더 보기</button><button class="textbtn" id="export-csv"><span data-icon="download"></span> 전체 CSV 저장</button><button class="textbtn" id="export-monthly"><span data-icon="download"></span> 60개월 CSV 저장</button></div>
+    </section>
+    <section class="detail-card card" id="detail"><div id="detail-head"></div><div id="detail-location"></div><div id="detail-body"></div></section>
+    <section class="compare-section card" id="compare"><div class="section-head"><div><span class="overline">03 / FAMILY DECISION</span><h2>우리 집 후보, 나란히 비교</h2><p>카드의 비교 버튼으로 최대 3곳을 담아주세요.</p></div></div><div id="comparison"></div></section>
+    <section class="family-guide"><div><span class="overline">BEFORE YOUR NEXT MOVE</span><h2 id="guide-title">우리 가족의 하루에<br>맞는 집인가요?</h2><p>가격 비교 다음에는 가족의 하루를 비교해 보세요.</p></div><div class="guide-checks" id="guide-checks"><article><span>01</span><div><b>학교 배정과 전학 일정</b><p>근처 학교가 배정 학교인 것은 아닙니다. 실제 학년·배정 기준·다자녀 적용 여부를 교육지원청에 확인하세요.</p></div></article><article><span>02</span><div><b>가족에게 필요한 공간</b><p>59·84·114㎡ 구간의 가격 외에 침실 수, 공부 공간, 수납, 욕실, 관리비를 평면도와 현장에서 함께 확인하세요.</p></div></article><article><span>03</span><div><b>저녁 귀가 동선</b><p>학원 종료 후 귀가 경로와 출퇴근 혼잡도를 실제 이용 시간에 확인하세요.</p></div></article></div></section>
+    <section class="sources card" id="sources"><div class="section-head"><div><span class="overline">DATA, WITH CONTEXT</span><h2>숫자를 믿기 전에, 기준부터</h2><p>출처·집계기간·누락을 함께 공개합니다.</p></div><button class="outline small" data-action="methods">집계 방법 전체 보기</button></div><div id="source-grid" class="source-grid"></div><p class="source-disclaimer">이 화면은 개별 단지의 거래사례를 요약한 탐색 도구입니다. 공식 가격지수·거래량 통계나 투자 추천을 제공하지 않습니다. 원자료는 지연 신고·정정·해제로 변경될 수 있습니다.</p></section>
+  </div></div>
+  <footer><span class="brand-title">우리집 다음 주소</span><span>좋은 이사는, 우리 가족을 이해하는 데서 시작됩니다.</span><small>사내 생성형 AI 아이디어 · 2026</small></footer>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title"></h2><button class="iconbutton" id="close-modal" aria-label="닫기">✕</button></div><div id="modal-body"></div></dialog>
+  <script src="data.js"></script><script src="qr.js"></script><script src="app.js"></script>
+  <datalist id="destinations"><option value="여의도역"></option><option value="광화문역"></option><option value="강남역"></option></datalist>
+</body>
+</html>
