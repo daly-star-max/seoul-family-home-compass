@@ -161,8 +161,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
 .outline.small{
   padding:6px 10px;
   font-size:11px;
-}
-
 /* ---------- Header / Intro Section (hero area, maximum impact) ---------- */
 .intro{
   padding:48px 28px 32px;
@@ -204,7 +202,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
   color:var(--muted);
   max-width:620px;
   margin:20px auto 0;
-}
 /* Intro meta */
 .intro-meta{
   margin-top:24px;
@@ -234,8 +231,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
   padding:6px 10px;
   border-radius:6px;
   white-space:nowrap;
-}
-
 /* ---------- Mobile Access Section (QR, always readable) ---------- */
 .mobile-access{
   max-width:1492px;
@@ -369,7 +364,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
   line-height:1.7;
   font-size:10px;
   color:var(--muted);
-}
 /* QR nav link */
 .qr-nav{
   text-decoration:none;
@@ -379,14 +373,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
 }
 .sr-only{
   position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
-}
-
 /* ---------- Workspace / Main Layout (bifurcated: filters left, content right) ---------- */
 .workspace{
   max-width:1500px;
   margin:0 auto;
   padding:0 28px;
-}
 /* Two-column layout: filters left, content right */
 @media(min-width:1025px){
   .workspace{
@@ -394,14 +385,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
     grid-template-columns:280px minmax(0,1fr);
     gap:28px;
   }
-}
 /* Full-width on narrow */
 @media(max-width:1024px){
   .workspace{
     padding:0 20px;
     display:block;
-  }
-}
 /* Filters panel */
 .filters{
   padding:24px;
@@ -821,11 +809,6 @@ input[type=range]{
   background:var(--bg);
   color:var(--ink);
 }
-.search span{
-  position:absolute;
-  left:12px;
-  color:var(--muted);
-  font-size:13px;
 /* Sort select */
 select{
   width:100%;
@@ -859,7 +842,6 @@ select{
 @media(max-width:760px){
   .candidate-grid{
     grid-template-columns:1fr;
-  }
 /* Candidate card — with explicit background and border */
 .candidate{
   background:var(--subtle);
@@ -923,7 +905,7 @@ select{
 .sparkline{
   height:32px;
   margin:8px 0;
-}
+/* Sparkline svg */
 .sparkline svg{
   width:180px;
   height:28px;
@@ -1019,7 +1001,6 @@ select{
   font-size:13px;
   color:var(--muted);
   margin-top:4px;
-}
 /* Detail value */
 .detail-value{
   text-align:right;
@@ -1036,7 +1017,6 @@ select{
   border-top:1px solid var(--line);
   padding:20px 24px 16px;
   min-width:0;
-}
 /* Location head */
 .location-head{
   display:flex;
@@ -1045,11 +1025,11 @@ select{
   gap:12px;
   flex-wrap:wrap;
 }
+/* Location head h3 */
 .location-head h3{
   font-size:16px;
   letter-spacing:-.04em;
   color:var(--ink);
-}
 /* Location coord */
 .location-coord{
   font-size:11px;
@@ -1063,6 +1043,7 @@ select{
   overflow:hidden;
   background:var(--bg);
 }
+/* Location map iframe */
 .location-map iframe{
   display:block;
   width:100%;
@@ -1403,8 +1384,8 @@ dialog .modal-actions .outline{
   .comparison-table{overflow:visible}
   .intro h1 br{display:none}
   dialog{display:none!important}
-  .chart{overflow:visible;min-height:220px}
-  .chart svg{min-width:0;width:100%;height:auto;min-height:220px}
+  .chart{overflow:visible;min-height:0}
+  .chart svg{min-width:0;width:100%;height:auto;min-height:0}
   .chart-axis{font-size:10px}
 /* Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce){
