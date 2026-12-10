@@ -1403,8 +1403,8 @@ dialog .modal-actions .outline{
   .comparison-table{overflow:visible}
   .intro h1 br{display:none}
   dialog{display:none!important}
-  .chart{overflow:visible;min-height:0}
-  .chart svg{min-width:0;width:100%;height:auto;min-height:0}
+  .chart{overflow:visible;min-height:220px}
+  .chart svg{min-width:0;width:100%;height:auto;min-height:220px}
   .chart-axis{font-size:10px}
 /* Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce){
