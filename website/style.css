@@ -422,7 +422,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
 .filter-head .textbtn{
   font-size:11px;
   min-height:40px;
-}
 /* Family strip */
 .family-strip{
   padding:14px 11px;
@@ -444,7 +443,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
   font-size:12px;
   line-height:1.65;
   color:var(--ink);
-}
 /* Form fields */
 .field{
   margin:18px 0;
@@ -470,18 +468,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
   color:var(--muted);
   display:block;
   margin-top:6px;
-}
 /* Input styling — expert calibrated for 16px base */
 .filters input:not([type=range]):not([type=checkbox]),.filters select,.filters textarea{
   width:100%;
-  border:1px solid #333333;           /* fallback — will be overridden by var() in IE */
+  border:1px solid #333333;
   background:var(--subtle);
   border-radius:6px;
   padding:12px 14px;
-  font-size:15px;                     /* exactly match var(--font-base) */
+  font-size:15px;
   line-height:var(--line-height);
   color:var(--ink);
-  min-height:48px;                    /* 3 × 15px font size + adequate padding */
+  min-height:48px;
 }
 .filters input::placeholder,.filters textarea::placeholder{
   color:#6f6f6f;
@@ -490,7 +487,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
 .filters textarea{
   resize:vertical;
   min-height:82px;
-}
 /* Budget input special style — cyan text on subtle bg for visibility */
 .filters .budget-input{
   padding:4px 11px;
@@ -506,13 +502,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,sv
 .filters .budget-input span{
   font-size:12px;
   color:var(--muted);
-}
 /* Range input */
 input[type=range]{
   height:20px;
   margin-top:8px;
   cursor:pointer;
-}
 /* Range label */
 .range-label{
   margin-top:0;
@@ -532,7 +526,6 @@ input[type=range]{
 }
 .form-pair .field{
   margin:12px 0;
-}
 /* Age inputs */
 .age-inputs{
   display:grid;
@@ -549,7 +542,6 @@ input[type=range]{
   text-align:center;
   padding:8px 4px;
   font-size:15px;
-}
 /* Checkbox */
 .filters .check{
   min-height:44px;
@@ -562,7 +554,6 @@ input[type=range]{
   height:20px;
   flex-shrink:0;
   margin:0 8px 0 0;
-}
 /* Filter notes */
 .filter-note p{
   font-size:11px;
@@ -573,8 +564,6 @@ input[type=range]{
   font-size:10px;
   line-height:1.8;
   color:var(--muted);
-}
-
 /* ---------- Family Context (two-column: conditions + budget) ---------- */
 .family-context{
   display:grid;
@@ -624,12 +613,11 @@ input[type=range]{
   font-size:10px;
   line-height:1.8;
   margin:0;
-}
 /* Condition alerts — use accent rose for visibility */
 .family-context .condition-alert{
   grid-column:1/-1;
   background:var(--subtle);
-  border:1px solid #a0004d; /* rose-800 tint */
+  border:1px solid #a0004d;
   color:#ff4081;
   padding:10px 12px;
   border-radius:6px;
@@ -637,8 +625,6 @@ input[type=range]{
   font-weight:600;
   line-height:1.8;
   margin:0 0 16px;
-}
-
 /* ---------- Metrics Section (grid of key stats) ---------- */
 .metrics{
   display:grid;
@@ -653,7 +639,7 @@ input[type=range]{
   display:flex;
   flex-direction:column;
   gap:8px;
-  transition:background .2s ease; /* smooth hover, not jarring */
+  transition:background .2s ease;
 }
 .metrics article:hover{background:var(--hover-bg)}
 .metrics article>span{
@@ -682,8 +668,6 @@ input[type=range]{
   line-height:1.8;
   letter-spacing:-.03em;
   color:var(--muted);
-}
-
 /* ---------- Map Section (critical: ensure map visibility) ---------- */
 .map-card{
   background:var(--paper);
@@ -713,21 +697,14 @@ input[type=range]{
   display:flex;
   gap:10px;
   margin:12px 0;
-}
-.map-modes .segmented button{
-  min-height:36px;
-  font-size:11px;
-  padding:0 12px;
-}
 /* Map content — THE CRITICAL REGION */
 .map-content{
-  background:var(--bg);           /* ensure black, not var(--paper) */
+  background:var(--bg);
   border:1px solid var(--line);
-}
 /* Map pane — with explicit min-height and overflow control */
 .map-pane{
   padding:24px;
-  min-height:500px;               /* was 460px — expert increase for 16px font scaling */
+  min-height:500px;
   position:relative;
 }
 .map-pane #map{
@@ -736,7 +713,6 @@ input[type=range]{
   position:absolute;
   top:0;
   left:0;
-}
 /* Map legend */
 .map-legend{
   padding:12px 24px;
@@ -744,12 +720,11 @@ input[type=range]{
   font-size:10px;
   color:var(--muted);
   margin-top:12px;
-}
+/* Map footnote */
 .map-footnote{
   font-size:9px;
   color:var(--muted);
   margin-top:12px;
-}
 /* Focus pane */
 .focus-pane{
   padding:24px 20px;
@@ -771,7 +746,7 @@ input[type=range]{
 }
 .focus-stat strong{
   font-size:30px;
-  color:var(--accent-cyan);   /* accent cyan for key stats — pops on black */
+  color:var(--accent-cyan);
 }
 .focus-stat span{
   font-size:12px;
@@ -795,7 +770,6 @@ input[type=range]{
 }
 .focus-line strong{
   color:var(--ink);
-}
 /* District select */
 .district-select{
   margin-top:12px;
@@ -806,8 +780,6 @@ input[type=range]{
   font-size:12px;
   color:var(--ink);
   width:100%;
-}
-
 /* ---------- Results Section (apartment candidates) ---------- */
 .results-section{
   background:var(--paper);
@@ -833,7 +805,6 @@ input[type=range]{
 .result-head .count{
   font-size:14px;
   color:var(--muted);
-}
 /* Search */
 .search{
   min-height:44px;
@@ -855,7 +826,6 @@ input[type=range]{
   left:12px;
   color:var(--muted);
   font-size:13px;
-}
 /* Sort select */
 select{
   width:100%;
@@ -870,7 +840,6 @@ select{
   background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%237a7a7a' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'%3E%3C/path%3E%3C/svg%3E");
   background-repeat:no-repeat;
   background-position:right 10px top 50%;
-}
 /* Candidate grid */
 .candidate-grid{
   display:grid;
@@ -891,7 +860,6 @@ select{
   .candidate-grid{
     grid-template-columns:1fr;
   }
-}
 /* Candidate card — with explicit background and border */
 .candidate{
   background:var(--subtle);
@@ -931,7 +899,6 @@ select{
 .candidate .households{
   font-size:15px;
   color:var(--muted);
-}
 /* Price row */
 .price-row{
   display:flex;
@@ -947,13 +914,11 @@ select{
 }
 .price-row .delta{
   font-size:13px;
-}
 /* Price caption */
 .price-caption{
   font-size:13px;
   color:var(--muted);
   margin-top:4px;
-}
 /* Sparkline */
 .sparkline{
   height:32px;
@@ -962,7 +927,6 @@ select{
 .sparkline svg{
   width:180px;
   height:28px;
-}
 /* Card facts */
 .card-facts{
   display:flex;
@@ -980,7 +944,6 @@ select{
   width:16px;
   height:16px;
   flex-shrink:0;
-}
 /* Status badge */
 .status{
   display:inline-flex;
@@ -988,7 +951,6 @@ select{
   gap:4px;
   font-size:13px;
   color:var(--muted);
-}
 /* Empty state */
 .empty-state{
   padding:48px 24px;
@@ -1013,15 +975,13 @@ select{
 }
 .list-actions .textbtn{
   font-size:13px;
-}
-
 /* ---------- Detail Card (apartment detail page) ---------- */
 .detail-card{
   background:var(--paper);
   border:1px solid var(--line);
   margin:0 -28px 24px;
-  overflow:hidden; /* only clip content that truly needs clipping */
-}
+  overflow:visible;
+/* Detail card section head */
 .detail-card .section-head{
   padding:20px 24px;
   border-bottom:1px solid var(--line);
@@ -1037,7 +997,7 @@ select{
 .detail-card .section-head .overline{
   font-size:9px;
   color:var(--muted);
-}
+/* Detail head */
 .detail-head{
   padding:20px 24px 16px;
   background:var(--subtle);
@@ -1060,6 +1020,7 @@ select{
   color:var(--muted);
   margin-top:4px;
 }
+/* Detail value */
 .detail-value{
   text-align:right;
 }
@@ -1070,13 +1031,13 @@ select{
 .detail-value small{
   font-size:11px;
   color:var(--muted);
-}
 /* Detail location */
 .detail-location{
   border-top:1px solid var(--line);
   padding:20px 24px 16px;
   min-width:0;
 }
+/* Location head */
 .location-head{
   display:flex;
   align-items:flex-end;
@@ -1089,24 +1050,25 @@ select{
   letter-spacing:-.04em;
   color:var(--ink);
 }
+/* Location coord */
 .location-coord{
   font-size:11px;
   color:var(--muted);
   font-variant-numeric:tabular-nums;
-}
+/* Location map */
 .location-map{
   margin-top:12px;
   border:1px solid var(--line);
   border-radius:8px;
   overflow:hidden;
-  background:var(--bg);           /* ensure black canvas for map */
+  background:var(--bg);
 }
 .location-map iframe{
   display:block;
   width:100%;
-  height:220px;                    /* reduced from 250px for better proportion */
+  height:220px;
   border:0;
-}
+/* Location meta */
 .location-meta{
   display:flex;
   align-items:flex-start;
@@ -1114,18 +1076,18 @@ select{
   gap:12px 24px;
   flex-wrap:wrap;
   margin-top:8px;
-}
+/* Location note */
 .location-note{
   font-size:11px;
   line-height:1.8;
   color:var(--muted);
   max-width:680px;
-}
+/* Location links */
 .location-links{
   display:flex;
   gap:14px;
   flex-wrap:wrap;
-}
+/* Location links a */
 .location-links a{
   font-size:11px;
   font-weight:600;
@@ -1133,45 +1095,43 @@ select{
   display:inline-flex;
   align-items:center;
   min-height:32px;
-}
 /* Detail body */
 .detail-body{
   padding:24px;
   background:var(--bg);
-}
+/* Chart panel */
 .chart-panel{
   margin:0 0 20px;
-}
+/* Price matrix */
 .price-matrix{
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
-}
+/* Price cell */
 .price-cell{
   background:var(--subtle);
   border-radius:6px;
   padding:12px;
-}
+/* Price cell current */
 .price-cell.current{
   border:1px solid var(--accent-cyan);
-}
+/* Price cell span */
 .price-cell span{
   display:block;
   font-size:11px;
   line-height:1.6;
   color:var(--muted);
   margin-bottom:4px;
-}
+/* Price cell strong */
 .price-cell strong{
   font-size:18px;
   color:var(--ink);
-}
+/* Price caption */
 .price-caption{
   line-height:1.6;
   font-size:10px;
   color:var(--muted);
   margin-top:8px;
-}
 /* Chart note */
 .chart-note{
   font-size:10px;
@@ -1183,88 +1143,81 @@ select{
   margin:15px 0 5px;
   font-size:11px;
   overflow-x:auto;
-}
+/* Monthly table summary */
 .monthly-table summary{
   min-height:36px;
   line-height:1.8;
   color:var(--accent-cyan);
   font-weight:600;
   cursor:pointer;
-}
+/* Monthly table */
 .monthly-table table{
   border-collapse:collapse;
   width:100%;
   font-size:11px;
   line-height:1.7;
-}
+/* Monthly table th, td */
 .monthly-table th,.monthly-table td{
   padding:7px 10px;
   border-bottom:1px solid #333333;
   text-align:right;
   white-space:nowrap;
-}
-.monthly-table th:first-child,.monthly-table td:first-child{
-  text-align:left;
-}
+/* Monthly table th */
 .monthly-table th{
   background:#333333;
   color:#99aa99;
   font-weight:600;
-}
+/* Monthly table even rows */
 .monthly-table tbody tr:nth-child(even){
   background:#2a2a2a;
-}
 /* Comparison Section */
 .compare-section{
   background:var(--paper);
   border:1px solid var(--line);
   margin:0 -28px 24px;
   padding:0 28px;
-}
+/* Comparison section head */
 .compare-section .section-head{
   padding:20px 24px;
   border-bottom:1px solid var(--line);
-}
+/* Comparison section head h2 */
 .compare-section .section-head h2{
   font-size:18px;
   font-weight:700;
   color:var(--ink);
-}
+/* Comparison section head p */
 .compare-section .section-head p{
   font-size:13px;
   color:var(--muted);
-}
 /* Comparison grid */
 #comparison{
   margin:20px 0;
-}
 /* Family Guide */
 .family-guide{
   background:var(--paper);
   border:1px solid var(--line);
   padding:24px 28px;
-}
+/* Family guide overline */
 .family-guide .overline{
   font-size:9px;
   color:var(--muted);
   margin-bottom:16px;
   display:block;
-}
+/* Family guide h2 */
 .family-guide h2{
   font-size:22px;
   font-weight:700;
   color:var(--ink);
   margin-bottom:16px;
-}
+/* Family guide h2 br */
 .family-guide h2 br{
   display:block;
-}
+/* Family guide p */
 .family-guide>div>p{
   font-size:12px;
   line-height:1.9;
   color:var(--muted);
   margin-top:8px;
-}
 /* Guide checks */
 .guide-checks{
   display:grid;
@@ -1288,48 +1241,47 @@ select{
   font-size:11px;
   line-height:1.8;
   color:var(--muted);
-}
 /* Sources Section */
 .sources{
   background:var(--paper);
   border:1px solid var(--line);
   padding:24px 28px;
-}
+/* Sources section head */
 .sources .section-head{
   padding:20px 24px;
   border-bottom:1px solid var(--line);
-}
+/* Sources section head h2 */
 .sources .section-head h2{
   font-size:18px;
   font-weight:700;
   color:var(--ink);
-}
+/* Sources section head p */
 .sources .section-head p{
   font-size:13px;
   color:var(--muted);
-}
+/* Source grid */
 .source-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
   gap:20px;
   margin-top:20px;
-}
+/* Source item */
 .source-item{
   background:var(--subtle);
   border-radius:6px;
   padding:20px 16px;
-}
+/* Source item h3 */
 .source-item h3{
   font-size:14px;
   font-weight:700;
   color:var(--ink);
   margin-bottom:8px;
-}
+/* Source item p */
 .source-item p{
   font-size:11px;
   line-height:1.8;
   color:var(--muted);
-}
+/* Source item a */
 .source-item a{
   font-size:11px;
   color:var(--accent-cyan);
@@ -1337,28 +1289,24 @@ select{
   display:inline-flex;
   align-items:center;
   gap:4px;
-}
 /* Footer */
 .footer{
   max-width:1500px;
   margin:0 auto 0;
-  padding:28px 28px 8px;
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
   color:var(--muted);
   font-size:11px;
-}
+/* Footer brand title */
 .footer .brand-title{
   font-size:16px;
   font-weight:700;
   color:var(--ink);
-}
+/* Footer span */
 .footer span:last-child{
   display:none;
-}
-
 /* ---------- Modal (standardized, accessible) ---------- */
 dialog{
   border:none;
@@ -1368,42 +1316,42 @@ dialog{
   width:90%;
   max-width:500px;
   margin:20px auto;
-}
+/* Dialog open animation */
 dialog[open]{
   animation:modalIn .25s cubic-bezier(0.22, 1, 0.36, 1);
-}
+/* Modal keyframes */
 @keyframes modalIn{
   from{opacity:0;transform:scale(0.95)}
   to{opacity:1;transform:scale(1)}
-}
+/* Modal header */
 dialog .modal-header{
   padding:16px 20px;
   border-bottom:1px solid var(--line);
   display:flex;
   align-items:center;
   justify-content:space-between;
-}
+/* Modal header h2 */
 dialog .modal-header h2{
   font-size:16px;
   font-weight:700;
   color:var(--ink);
-}
+/* Modal header iconbutton */
 dialog .modal-header .iconbutton{
   width:36px;
   height:36px;
   background:transparent;
   padding:0;
   flex-shrink:0;
-}
+/* Modal header iconbutton hover */
 dialog .modal-header .iconbutton:hover{
   background:var(--subtle);
   border-radius:4px;
-}
+/* Modal body */
 dialog .modal-body{
   padding:20px;
   font-size:13px;
   line-height:1.9;
-}
+/* Modal body textarea */
 dialog .modal-body textarea{
   font-size:12px;
   line-height:1.8;
@@ -1415,7 +1363,7 @@ dialog .modal-body textarea{
   border-radius:6px;
   padding:10px;
   resize:vertical;
-}
+/* Modal actions */
 dialog .modal-actions{
   padding:12px 20px;
   border-top:1px solid var(--line);
@@ -1423,10 +1371,10 @@ dialog .modal-actions{
   justify-content:flex-end;
   gap:8px;
   flex-wrap:wrap;
-}
+/* Modal actions outline */
 dialog .modal-actions .outline{
   min-height:36px;
-/* Print ---------- */
+/* ---------- Print ---------- */
 @media print{
   body{background:white;font-size:10px}
   .topbar,.filters,.intro-meta,.result-tools,.list-actions,.compare-btn,.outline,.navbtn,.textbtn,#toast,.map-modes{display:none!important}
@@ -1458,7 +1406,6 @@ dialog .modal-actions .outline{
   .chart{overflow:visible;min-height:0}
   .chart svg{min-width:0;width:100%;height:auto;min-height:0}
   .chart-axis{font-size:10px}
-}
 /* Reduced Motion ---------- */
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
@@ -1466,4 +1413,4 @@ dialog .modal-actions .outline{
   .candidate:hover{transform:none}
   .chart svg{transition:none}
   .monthly-table{transition:none}
-}
+/* End of stylesheet */
